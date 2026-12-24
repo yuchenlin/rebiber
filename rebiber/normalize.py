@@ -366,6 +366,9 @@ def extract_cite_keys_from_tex(text):
     if not text:
         return set()
     keys = set()
+    # A percent sign starts a comment unless escaped by an odd number of
+    # backslashes. Keep the line break for commands spanning multiple lines.
+    text = re.sub(r"(?<!\\)((?:\\\\)*)%[^\r\n]*", r"\1", text)
     for match in _CITE_COMMAND_RE.finditer(text):
         inner = match.group(1) or ""
         for part in inner.split(","):

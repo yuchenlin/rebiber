@@ -727,6 +727,14 @@ def two_paper_db():
 
 
 class TestExtractCiteKeys(unittest.TestCase):
+    def test_tex_comments(self):
+        text = r"""% \cite{previous}
+\cite{kept} % \citet{draft}
+90\% \citep{live}
+line break\\% \cite{ignored}
+"""
+        self.assertEqual(extract_cite_keys_from_tex(text), {"kept", "live"})
+
     def test_cite_comma_list(self):
         self.assertEqual(extract_cite_keys_from_tex(r"\cite{a,b}"), {"a", "b"})
         self.assertEqual(extract_cite_keys_from_tex(r"\cite{a, b, c}"), {"a", "b", "c"})
